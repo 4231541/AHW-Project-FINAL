@@ -1,0 +1,47 @@
+============================================================
+EXAM EVALUATION REPORT - Student ID: 4231185
+============================================================
+
+📊 OVERALL RESULTS
+----------------------------------------
+Total Score: 4.41/7.0
+Percentage: 63.0%
+Grade: C
+Questions Attempted: 3/3
+
+📝 QUESTION-WISE EVALUATION
+----------------------------------------
+
+Question 1-A:
+  Question: What is the meaning of copy() function and give a python example for using it in set data type.
+  Your Answer: Create a new set with some element
+  Model Answer: Meaning: copy() creates a shallow copy of a set. The new copy is independent of the original. Example: original_set = {1,2,3,4,5} / copied_set = origi...
+  Score: 0.88/2.0
+  Similarity: 0.44
+  Evaluation: ❌ Incorrect
+
+Question 1-B:
+  Question: What is the main difference between BFS and DFS, and write the line of code that explains this diffe...
+  Your Answer: -BFS use Queue (FIFO)-
+DFS use Stack (LIFO)
+  Model Answer: BFS uses Queue (FIFO): node = queue.pop(0) / DFS uses Stack (LIFO): node = stack.pop() / BFS explores all nodes at current level before moving to next...
+  Score: 2.37/3.0
+  Similarity: 0.79
+  Evaluation: 🟡 Good
+
+Question 2-A:
+  Question: What is artificial intelligence and write its applications?
+  Your Answer: Simulation of human intelligence in machine,
+then to perform tasks.
+Applications:
+NLP - Computer Vision - Robotics
+  Model Answer: Definition: AI is a branch of computer science that aims to create systems capable of performing tasks requiring human intelligence (learning, reasoni...
+  Score: 1.16/2.0
+  Similarity: 0.58
+  Evaluation: ⚠ Partial
+
+============================================================
+📈 PERFORMANCE ANALYSIS
+----------------------------------------
+
+✅ Strong Areas (Questions: 1-B)

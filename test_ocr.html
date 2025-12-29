@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار معالجة OCR</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+        .info { background: #dbeafe; color: #1e40af; }
+        .success { background: #d1fae5; color: #065f46; }
+        .error { background: #fee2e2; color: #991b1b; }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🧪 اختبار معالجة OCR</h1>
+        <p>هذه الصفحة لاختبار معالجة OCR مباشرة بدون timeout</p>
+        
+        <button class="btn" onclick="testOCR()" id="testBtn">
+            ابدأ معالجة OCR
+        </button>
+        
+        <button class="btn" onclick="checkResults()" id="checkBtn">
+            تحقق من النتائج
+        </button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = type;
+            status.style.display = 'block';
+        }
+
+        async function testOCR() {
+            const btn = document.getElementById('testBtn');
+            btn.disabled = true;
+            
+            showStatus('جاري معالجة OCR... قد يستغرق 2-4 دقائق', 'info');
+            
+            try {
+                const response = await fetch('api/process_ocr_fastapi.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        exam_id: 49,
+                        file_id: 38
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.ok) {
+                    showStatus('✅ تمت المعالجة بنجاح! اضغط "تحقق من النتائج" لعرض التفاصيل', 'success');
+                } else {
+                    showStatus('❌ خطأ: ' + (data.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                showStatus('❌ خطأ في الاتصال: ' + error.message, 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function checkResults() {
+            showStatus('جاري التحقق من النتائج...', 'info');
+            
+            try {
+                const response = await fetch('api/get_student_correction.php?student_id=4231185&exam_id=49');
+                const data = await response.json();
+                
+                if (data.ok && data.papers && data.papers.length > 0) {
+                    const paper = data.papers[0];
+                    let message = `✅ تم العثور على النتائج!\n\n`;
+                    message += `الطالب: ${data.student.full_name}\n`;
+                    message += `رقم الطالب: ${data.student.student_id}\n`;
+                    message += `عدد الأسئلة: ${paper.questions ? paper.questions.length : 0}\n`;
+                    
+                    showStatus(message, 'success');
+                } else {
+                    showStatus('⏳ لم يتم العثور على نتائج بعد. انتظر قليلاً ثم حاول مرة أخرى', 'info');
+                }
+            } catch (error) {
+                showStatus('❌ خطأ: ' + error.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

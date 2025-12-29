@@ -1,0 +1,15 @@
+Student_ID,Question_ID,Question_Text,Student_Answer,Model_Answer,Similarity_Score,Score,Max_Score,Evaluation,Keywords_Found
+4231185,1-A,What is the meaning of copy() function and give a python example for using it in set data type.,Create a new set with some element,"Meaning: copy() creates a shallow copy of a set. The new copy is independent of the original. Example: original_set = {1,2,3,4,5} / copied_set = original_set.copy() / copied_set.add(6) / Original rema",0.45,0.9,2.0,❌ Incorrect,set
+4231185,1-B,"What is the main difference between BFS and DFS, and write the line of code that explains this diffe","-BFS use Queue (FIFO)-
+DFS use Stack (LIFO)","BFS uses Queue (FIFO): node = queue.pop(0) / DFS uses Stack (LIFO): node = stack.pop() / BFS explores all nodes at current level before moving to next level, while DFS explores deepest path first befo",0.76,2.28,3.0,🟡 Good,"bfs, dfs"
+4231185,2-A,What is artificial intelligence and write its applications?,"Simulation of human intelligence in machine,
+then to perform tasks.
+Applications:
+NLP - Computer Vision - Robotics","Definition: AI is a branch of computer science that aims to create systems capable of performing tasks requiring human intelligence (learning, reasoning, problem-solving, language understanding, perce",0.56,1.12,2.0,⚠ Partial,"intelligence, applications, computer"
+4231354,1-A,What is the meaning of copy() function and give a python example for using it in set data type.,Create a new set with some element,"Meaning: copy() creates a shallow copy of a set. The new copy is independent of the original. Example: original_set = {1,2,3,4,5} / copied_set = original_set.copy() / copied_set.add(6) / Original rema",0.45,0.9,2.0,❌ Incorrect,set
+4231354,1-B,"What is the main difference between BFS and DFS, and write the line of code that explains this diffe","-BFS use Queue (FIFO)-
+DFS use Stack (LIFO)","BFS uses Queue (FIFO): node = queue.pop(0) / DFS uses Stack (LIFO): node = stack.pop() / BFS explores all nodes at current level before moving to next level, while DFS explores deepest path first befo",0.76,2.28,3.0,🟡 Good,"bfs, dfs"
+4231354,2-A,What is artificial intelligence and write its applications?,"Simulation of human intelligence in machine,
+then to perform tasks.
+Applications:
+NLP - Computer Vision - Robotics","Definition: AI is a branch of computer science that aims to create systems capable of performing tasks requiring human intelligence (learning, reasoning, problem-solving, language understanding, perce",0.56,1.12,2.0,⚠ Partial,"intelligence, applications, computer"

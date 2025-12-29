@@ -1,0 +1,56 @@
+======================================================================
+HANDWRITTEN EXAM EVALUATION SYSTEM - COMPREHENSIVE REPORT
+======================================================================
+
+📋 SYSTEM INFORMATION
+----------------------------------------
+Processing Date: 2025-12-22 12:36:31
+Input ZIP File: C:\xampp\htdocs\AI_AHW\uploads\69491e4c23386_1766399564.zip
+Excel Model File: C:\xampp\htdocs\AI_AHW\model_ocr\AI127_Exam_Model_Answers.xlsx
+Output Directory: C:/xampp/htdocs/AI_AHW/api/../uploads/ocr_results/72_61_1766399570
+
+📊 PROCESSING STATISTICS
+----------------------------------------
+Total Students Processed: 2
+Total Answer Boxes Extracted: 6
+Average Boxes per Student: 3.0
+
+📁 GENERATED FILES
+----------------------------------------
+1. Preprocessed Images Folder:
+   - Contains cropped answer boxes for each student
+   - Includes debug visualizations (if enabled)
+
+2. OCR Results (ocr_results.json):
+   - Raw text extracted from all answer boxes
+   - Structured by student and page
+
+3. Evaluation Files:
+   - evaluation_results.csv: Summary scores for all students
+   - evaluation_results_per_question.csv: Detailed per-question scores
+   - evaluation_results_detailed.json: Complete evaluation data
+
+4. Student Reports Folder:
+   - Individual PDF/text reports for each student
+   - Includes question-wise feedback and suggestions
+
+5. Exam Results Package (exam_results_package.zip):
+   - Complete archive of all results
+   - Ready for distribution or archiving
+
+⏱️  PERFORMANCE METRICS
+----------------------------------------
+Total Processing Time: 2 minutes 54 seconds
+Time per Student: 87.26 seconds
+Time per Answer Box: 29.09 seconds
+
+🔧 TECHNICAL DETAILS
+----------------------------------------
+OCR Model: Qwen2-VL-2B-Instruct
+NLP Model: paraphrase-multilingual-MiniLM-L12-v2
+Evaluation Method: Semantic Similarity + Keyword Matching
+Spelling Correction: Enabled for English and Arabic
+
+======================================================================
+END OF REPORT
+======================================================================

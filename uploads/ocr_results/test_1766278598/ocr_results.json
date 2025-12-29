@@ -1,0 +1,48 @@
+{
+  "exam_evaluation_results": [
+    {
+      "student_id": "4231185",
+      "answers": {
+        "page_1": {
+          "image_file": "a1_answer_1.png",
+          "extracted_text": ""
+        },
+        "page_2": {
+          "image_file": "a1_answer_2.png",
+          "extracted_text": ""
+        },
+        "page_3": {
+          "image_file": "a1_answer_3.png",
+          "extracted_text": ""
+        },
+        "page_4": {
+          "image_file": "a1_full_processed.png",
+          "extracted_text": ""
+        }
+      }
+    },
+    {
+      "student_id": "4231354",
+      "answers": {
+        "page_1": {
+          "image_file": "a1_answer_1.png",
+          "extracted_text": ""
+        },
+        "page_2": {
+          "image_file": "a1_answer_2.png",
+          "extracted_text": ""
+        },
+        "page_3": {
+          "image_file": "a1_answer_3.png",
+          "extracted_text": ""
+        },
+        "page_4": {
+          "image_file": "a1_full_processed.png",
+          "extracted_text": ""
+        }
+      }
+    }
+  ],
+  "total_students": 2,
+  "model_used": "Qwen/Qwen2-VL-2B-Instruct"
+}

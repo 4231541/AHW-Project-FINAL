@@ -1,0 +1,50 @@
+[
+  {
+    "student_id": "4231185",
+    "answers": [
+      {
+        "question_id": "1-A",
+        "student_answer": "",
+        "score": 0.0
+      },
+      {
+        "question_id": "1-B",
+        "student_answer": "",
+        "score": 0.0
+      },
+      {
+        "question_id": "2-A",
+        "student_answer": "",
+        "score": 0.0
+      }
+    ],
+    "total_score": 0.0,
+    "max_total_score": 7.0,
+    "percentage": 0.0,
+    "total_grade": "F"
+  },
+  {
+    "student_id": "4231354",
+    "answers": [
+      {
+        "question_id": "1-A",
+        "student_answer": "",
+        "score": 0.0
+      },
+      {
+        "question_id": "1-B",
+        "student_answer": "",
+        "score": 0.0
+      },
+      {
+        "question_id": "2-A",
+        "student_answer": "",
+        "score": 0.0
+      }
+    ],
+    "total_score": 0.0,
+    "max_total_score": 7.0,
+    "percentage": 0.0,
+    "total_grade": "F"
+  }
+]

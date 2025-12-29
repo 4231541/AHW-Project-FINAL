@@ -1,0 +1,8 @@
+# Increase PHP timeout for OCR processing
+php_value max_execution_time 0
+php_value max_input_time 600
+php_value memory_limit 512M
+php_value post_max_size 100M
+php_value upload_max_filesize 100M
+php_value default_socket_timeout 600
+

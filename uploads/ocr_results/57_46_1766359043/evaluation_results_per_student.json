@@ -1,0 +1,56 @@
+[
+  {
+    "student_id": "4231185",
+    "answers": [
+      {
+        "question_id": "1-A",
+        "student_answer": "Create a new set with some element",
+        "score": 0.78,
+        "max_score": 2.0
+      },
+      {
+        "question_id": "1-B",
+        "student_answer": "-BFS use Queue (FIFO)-\nDFS use Stack (LIFO)",
+        "score": 1.86,
+        "max_score": 3.0
+      },
+      {
+        "question_id": "2-A",
+        "student_answer": "Simulation of human intelligence in machine,\nthen to perform tasks.\nApplications:\nNLP - Computer Vision - Robotics",
+        "score": 1.06,
+        "max_score": 2.0
+      }
+    ],
+    "total_score": 3.7,
+    "max_total_score": 7.0,
+    "percentage": 52.86,
+    "total_grade": "D"
+  },
+  {
+    "student_id": "4231354",
+    "answers": [
+      {
+        "question_id": "1-A",
+        "student_answer": "Create a new set with some element",
+        "score": 0.78,
+        "max_score": 2.0
+      },
+      {
+        "question_id": "1-B",
+        "student_answer": "-BFS use Queue (FIFO)-\nDFS use Stack (LIFO)",
+        "score": 1.86,
+        "max_score": 3.0
+      },
+      {
+        "question_id": "2-A",
+        "student_answer": "Simulation of human intelligence in machine,\nthen to perform tasks.\nApplications:\nNLP - Computer Vision - Robotics",
+        "score": 1.06,
+        "max_score": 2.0
+      }
+    ],
+    "total_score": 3.7,
+    "max_total_score": 7.0,
+    "percentage": 52.86,
+    "total_grade": "D"
+  }
+]

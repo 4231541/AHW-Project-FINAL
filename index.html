@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Grading System</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-logo">
+                        <img src="./images/logo.png" alt="University Logo">
+                    </div>
+
+                    <div class="auth-header">
+                        <h1>Welcome to Delta University!</h1>
+                        <p>Sign in to your account</p>
+                    </div>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">University Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="your.email@university.edu"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password"
+                                required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sign In</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Don't have an account? <a href="#" id="goToRegister">Register here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page hidden">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-logo">
+                        <img src="./images/logo.png" alt="University Logo">
+                    </div>
+
+                    <div class="auth-header">
+                        <h1>Create Account</h1>
+                        <p>Register as a new instructor</p>
+                    </div>
+
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="Dr. John Smith" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <input type="text" id="department" class="form-control" placeholder="Computer Science"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emailReg">University Email</label>
+                            <input type="email" id="emailReg" class="form-control"
+                                placeholder="john.smith@university.edu" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employeeId">Employee ID</label>
+                            <input type="text" id="employeeId" class="form-control" placeholder="EMP-12345" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordReg">Password</label>
+                            <input type="password" id="passwordReg" class="form-control"
+                                placeholder="Create a strong password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="form-control"
+                                placeholder="Re-enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" id="goToLogin">Sign in here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page hidden">
+            <div class="dashboard-layout">
+                <div class="top-nav">
+                    <h1>
+                        <img src="./images/logo.png" alt="Delta University Logo" class="logo">
+                        Delta University
+                    </h1>
+                    <div class="profile-info">
+                        <div class="user-avatar">JS</div>
+                        <div class="user-details">
+                            <h3>Dr. John Smith</h3>
+                            <p>Computer Science</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container">
+                    <aside class="sidebar">
+                        <div class="sidebar-header">
+                            <h2>SPRING 2025-2026</h2>
+                        </div>
+
+                        <nav class="sidebar-nav">
+                            <a href="#" class="nav-item active" data-page="dashboard">
+                                <span class="nav-item-icon">H</span>
+                                <span>Home</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="upload">
+                                <span class="nav-item-icon">U</span>
+                                <span>Upload Exams</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="correction">
+                                <span class="nav-item-icon">C</span>
+                                <span>Correction</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="results">
+                                <span class="nav-item-icon">R</span>
+                                <span>Results</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="students">
+                                <span class="nav-item-icon">S</span>
+                                <span>Students</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="reports">
+                                <span class="nav-item-icon">R</span>
+                                <span>Reports</span>
+                            </a>
+                            <a href="#" class="nav-item" data-page="settings">
+                                <span class="nav-item-icon">S</span>
+                                <span>Settings</span></a>
+                        </nav>
+
+                        <div class="sidebar-footer">
+                            <a href="#" class="logout-btn" id="logoutBtn">
+                                <span class="nav-item-icon">→</span>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </aside>
+
+                    <main class="main-content">
+                        <div class="main-header">
+                            <h2>Dashboard</h2>
+                        </div>
+
+                        <div id="pageContent">
+                            <!-- Content will be dynamically loaded here -->
+                        </div>
+                    </main>
+                </div>
+
+                <div class="footer">
+                    © 2025 Delta University. Designed dynamically for users.
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Templates (Hidden) -->
+        <div id="pageTemplates" style="display: none;">
+            <!-- Dashboard Content -->
+            <div id="templateDashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Exams</span>
+                            <div class="stat-icon blue">E</div>
+                        </div>
+                        <div class="stat-value">...</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Graded</span>
+                            <div class="stat-icon green">G</div>
+                        </div>
+                        <div class="stat-value">...</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Pending</span>
+                            <div class="stat-icon orange">P</div>
+                        </div>
+                        <div class="stat-value">...</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Total Students</span>
+                            <div class="stat-icon red">S</div>
+                        </div>
+                        <div class="stat-value">...</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Exams</h2>
+                        <button class="btn btn-primary btn-sm">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Exam Name</th>
+                                    <th>Date</th>
+                                    <th>Students</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentExamsTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; padding: 20px; color: #64748b;">Loading
+                                        recent exams...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Content -->
+            <div id="templateUpload">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Upload Exam Papers</h2>
+                    </div>
+
+                    <form id="uploadForm">
+                        <div class="form-group">
+                            <label for="examName">Exam Name</label>
+                            <input type="text" id="examName" class="form-control"
+                                placeholder="e.g., Data Structures Final Exam" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examDate">Exam Date</label>
+                            <input type="date" id="examDate" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examType">Exam Type</label>
+                            <select id="examType" class="form-control">
+                                <option value="multiple-choice">Multiple Choice</option>
+                                <option value="essay">Essay Questions</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Upload Answer Sheets</label>
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">📁</div>
+                                <div class="upload-text">
+                                    <h3>Drop files here or click to browse</h3>
+                                    <p>Supported formats: PDF, JPG, PNG, ZIP, RAR (Max 50MB per file)</p>
+                                </div>
+                                <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.zip,.rar"
+                                    style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="file-list" id="fileList"></div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Start Processing</button>
+                            <button type="button" class="btn btn-secondary" id="clearFiles">Clear All</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Correction Content -->
+            <div id="templateCorrection">
+                <!-- Student Selection Card -->
+                <div class="card" id="studentSelectionCard">
+                    <div class="card-header">
+                        <h2 class="card-title">Select Student for Correction</h2>
+                    </div>
+                    <div style="padding: 24px;">
+                        <div class="form-group">
+                            <label for="studentSelect">Choose Student</label>
+                            <select id="studentSelect" class="form-control" style="margin-bottom: 16px;">
+                                <option value="">-- Select a student --</option>
+                            </select>
+                        </div>
+                        <div id="selectedStudentInfo"
+                            style="display: none; padding: 16px; background-color: #f8fafc; border-radius: 8px; margin-top: 16px;">
+                            <p><strong>Selected Student:</strong> <span id="selectedStudentName">-</span></p>
+                            <p><strong>Student ID:</strong> <span id="selectedStudentId">-</span></p>
+                            <p><strong>Department:</strong> <span id="selectedStudentDept">-</span></p>
+                        </div>
+                        <button id="startCorrectionBtn" class="btn btn-primary" style="margin-top: 16px;" disabled>Start
+                            Correction</button>
+                    </div>
+                </div>
+
+                <!-- Correction Content (Hidden initially) -->
+                <div class="card" id="correctionContentCard" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title">Exam Correction - <span id="correctionExamName">Data Structures
+                                Final</span></h2>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="badge badge-info">Question <span id="currentQuestionNum">1</span> of <span
+                                    id="totalQuestions">10</span></span>
+                            <button id="backToStudentSelection" class="btn btn-secondary btn-sm">Select Another
+                                Student</button>
+                        </div>
+                    </div>
+
+                    <div class="correction-grid">
+                        <div class="answer-preview">
+                            <h3>Student Answer</h3>
+                            <img id="studentAnswerImage"
+                                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2YzZjRmNiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM2YjcyODAiPlN0dWRlbnQgSGFuZHdyaXR0ZW4gQW5zd2VyPC90ZXh0Pjwvc3ZnPg=="
+                                alt="Student answer">
+                            <p><strong>Student:</strong> <span id="correctionStudentName">John Smith</span></p>
+                            <p><strong>ID:</strong> <span id="correctionStudentId">20210123</span></p>
+                        </div>
+
+                        <div class="ocr-result">
+                            <h3>OCR Analysis</h3>
+                            <p><strong>Detected Text:</strong></p>
+                            <div id="detectedText"
+                                style="background-color: #f8fafc; padding: 16px; border-radius: 8px; margin: 16px 0;">
+                                "A binary search tree is a data structure where each node has at most two children.
+                                The left child contains values less than the parent, and the right child contains
+                                values greater than the parent. This property allows for efficient searching..."
+                            </div>
+
+                            <p><strong>AI Assessment:</strong></p>
+                            <div id="aiAssessment"
+                                style="background-color: #f0fdf4; padding: 16px; border-radius: 8px; margin: 16px 0; border-left: 4px solid #10b981;">
+                                <p>✅ Correct definition of BST structure</p>
+                                <p>✅ Correctly explained ordering property</p>
+                                <p>⚠️ Could mention time complexity</p>
+                            </div>
+
+                            <div class="score-input-group">
+                                <label>Score:</label>
+                                <input type="number" id="questionScore" min="0" max="10" value="8">
+                                <span id="maxScoreDisplay">/ 10</span>
+                            </div>
+
+                            <div class="btn-group" style="margin-top: 24px;">
+                                <button class="btn btn-success">Accept & Next</button>
+                                <button class="btn btn-secondary">Skip</button>
+                                <button class="btn btn-danger">Mark for Review</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Content -->
+            <div id="templateResults">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Exam Results</h2>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-sm" id="exportExcelBtn">Export Excel</button>
+                            <button class="btn btn-secondary btn-sm" id="exportPdfBtn">Export PDF</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <input type="text" class="form-control" placeholder="Search by student name or ID..."
+                            style="max-width: 400px;">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Exam</th>
+                                    <th>Score</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px; color: #64748b;">
+                                        <div style="font-size: 16px; margin-bottom: 10px;">📊 Loading results...</div>
+                                        <div style="font-size: 14px;">Please wait while we fetch the latest grades</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Students Content -->
+            <div id="templateStudents">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Students Management</h2>
+                        <button class="btn btn-primary btn-sm" id="addStudentBtn">Add Student</button>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <input type="text" class="form-control" placeholder="Search students..."
+                            style="max-width: 400px;">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Total Exams</th>
+                                    <th>Average Score</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Students will be loaded dynamically here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Content -->
+            <div id="templateReports">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Statistical Reports</h2>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Average Score</span>
+                                <div class="stat-icon blue">A</div>
+                            </div>
+                            <div class="stat-value">82.4%</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Pass Rate</span>
+                                <div class="stat-icon green">P</div>
+                            </div>
+                            <div class="stat-value">94.2%</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Highest Score</span>
+                                <div class="stat-icon orange">H</div>
+                            </div>
+                            <div class="stat-value">98/100</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Lowest Score</span>
+                                <div class="stat-icon red">L</div>
+                            </div>
+                            <div class="stat-value">45/100</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Grade Distribution</h2>
+                            <button class="btn btn-primary btn-sm" id="exportReportBtn">Export Report</button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Grade</th>
+                                        <th>Range</th>
+                                        <th>Count</th>
+                                        <th>Percentage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge badge-success">A+</span></td>
+                                        <td>90-100</td>
+                                        <td>45</td>
+                                        <td>28.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-success">A</span></td>
+                                        <td>85-89</td>
+                                        <td>52</td>
+                                        <td>32.9%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-info">B+</span></td>
+                                        <td>80-84</td>
+                                        <td>38</td>
+                                        <td>24.1%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-info">B</span></td>
+                                        <td>75-79</td>
+                                        <td>15</td>
+                                        <td>9.5%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-warning">C</span></td>
+                                        <td>70-74</td>
+                                        <td>6</td>
+                                        <td>3.8%</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-danger">F</span></td>
+                                        <td>0-69</td>
+                                        <td>2</td>
+                                        <td>1.2%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Content -->
+            <div id="templateSettings">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Account Settings</h2>
+                    </div>
+
+                    <form id="settingsForm">
+                        <h3 style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Personal Information</h3>
+
+                        <div class="form-group">
+                            <label for="settingsName">Full Name</label>
+                            <input type="text" id="settingsName" class="form-control" value="Dr. John Smith">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingsDepartment">Department</label>
+                            <input type="text" id="settingsDepartment" class="form-control" value="Computer Science">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settingsEmail">Email</label>
+                            <input type="email" id="settingsEmail" class="form-control"
+                                value="john.smith@university.edu">
+                        </div>
+
+                        <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                        <h3 style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Change Password</h3>
+
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" class="form-control">
+                        </div>
+
+                        <hr style="margin: 32px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                        <h3 style="margin-bottom: 16px; font-size: 18px; font-weight: 600;">Preferences</h3>
+
+                        <div class="form-group">
+                            <label for="language">Language</label>
+                            <select id="language" class="form-control">
+                                <option value="en" selected>English</option>
+                                <option value="ar">Arabic</option>
+                            </select>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popupModal" class="popup-modal">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h3 id="popupTitle">View Details</h3>
+                <button class="popup-close" id="popupClose">&times;</button>
+            </div>
+            <div class="popup-body" id="popupBody">
+                <!-- Content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
